@@ -2204,9 +2204,9 @@ def health_index(exp, method=None, bad_features=None, good_features=None, field_
     field_name: str, optional
         name of the sample_metadata column for the health index results
     use_features: str, optional
-        'both': use up and down regulated bacteria
-        'healthy': use only the bacteria higher in health
-        'disease': use only bacteria lower in health
+        'both': use up and down regulated bacteria (higher score is better bacteria (more good/less bad))
+        'healthy': use only the bacteria higher in health (higher score is more good bacteria)
+        'disease': use only bacteria lower in health (lower score is more bad bacteria)
     return_filtered: bool, optional
         if True, return the experiment with only the health index features instead of all the features
     region: str, optional
