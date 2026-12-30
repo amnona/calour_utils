@@ -28,8 +28,8 @@ try:
     from loguru import logger
     # change loguru to print to stdout instead of stderr, so it will be captured by jupyter
     logger.remove(0)
-    # Add a new sink to redirect output to sys.stdout
-    logger.add(sys.stdout, enqueue=True)
+    # Add a new sink to redirect output to sys.stdout. NOTE: do not use enqueue=True, since it prints from a background thread and jupyter then shows the messages in the wrong cell
+    logger.add(sys.stdout)
 except:
     print('loguru not found, using logging instead')
     try:
